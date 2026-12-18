@@ -5,6 +5,7 @@ import com.algaworks.algafood_api.core.validation.Multiplo;
 import com.algaworks.algafood_api.core.validation.TaxaFrete;
 import com.algaworks.algafood_api.core.validation.ValorZeroIncluiDescricao;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -49,8 +50,8 @@ public class Restaurante {
     @Column(name = "taxa_frete",nullable = false) //Opcional: Se o nome do atributo de classe for o mesmo da coluna da tabela
     private BigDecimal taxaFrete;
 
-//    @JsonIgnore
 //    @JsonIgnoreProperties("hibernateLazyInitializer")
+    @JsonIgnoreProperties(value = "nome", allowGetters = true)
     @Valid
     @NotNull
     @ConvertGroup(from = Default.class, to = Groups.CozinhaId.class)
