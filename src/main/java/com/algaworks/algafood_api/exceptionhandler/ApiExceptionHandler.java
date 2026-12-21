@@ -28,7 +28,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -224,7 +224,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 //    public ResponseEntity<?> handleHttpMessageNotReadableException(HttpMessageNotReadableException e) {
 //        Problema problema = Problema.builder()
 //                .message(e.getMessage())
-//                .dateTime(LocalDateTime.now())
+//                .dateTime(OffsetDateTime.now())
 //                .build();
 //        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problema);
 //    }
@@ -233,7 +233,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 //    public ResponseEntity<?> handleHttpMediaTypeNotSupportedException(HttpMediaTypeNotSupportedException e) {
 //        Problema problema = Problema.builder()
 //                .message(e.getMessage())
-//                .dateTime(LocalDateTime.now())
+//                .dateTime(OffsetDateTime.now())
 //                .build();
 //        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).body(problema);
 //    }
@@ -244,14 +244,14 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             body = Problem.builder()
                     .title(status.getReasonPhrase())
                     .status(status.value())
-                    .timestamp(LocalDateTime.now())
+                    .timestamp(OffsetDateTime.now())
                     .userMessage(MSG_ERRO_GENERICA_USUARIO_FINAL)
                     .build();
         } else if (body instanceof String) {
             body = Problem.builder()
                     .title((String) body)
                     .status(status.value())
-                    .timestamp(LocalDateTime.now())
+                    .timestamp(OffsetDateTime.now())
                     .userMessage(MSG_ERRO_GENERICA_USUARIO_FINAL)
                     .build();
         }
@@ -270,7 +270,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 .type(problemType.getUri())
                 .status(status.value())
                 .userMessage(userMessage)
-                .timestamp(LocalDateTime.now())
+                .timestamp(OffsetDateTime.now())
                 .detail(detail);
     }
 
